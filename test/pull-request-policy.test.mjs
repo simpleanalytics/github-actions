@@ -540,7 +540,7 @@ test("manual needs-review labels route review without a model run, even after an
   assert.equal(state.outputs.checkpoint, false);
   await state.run(requestReview);
   assert.deepEqual(state.mutations, [
-    { type: "review-request", reviewers: ["Maimunar"] },
+    { type: "review-request", reviewers: ["compoddev"] },
   ]);
 });
 
@@ -551,12 +551,12 @@ test("a failed baseline lookup is visible and does not mutate the PR", async () 
 });
 
 for (const [author, reviewer] of [
-  ["adriaandotcom", "Maimunar"],
-  ["simpleanalytics-agent", "Maimunar"],
-  ["simple-analytics-ai", "Maimunar"],
-  ["simple-analytics-ai[bot]", "Maimunar"],
-  ["github-actions[bot]", "Maimunar"],
-  ["Maimunar", "adriaandotcom"],
+  ["adriaandotcom", "compoddev"],
+  ["simpleanalytics-agent", "compoddev"],
+  ["simple-analytics-ai", "compoddev"],
+  ["simple-analytics-ai[bot]", "compoddev"],
+  ["github-actions[bot]", "compoddev"],
+  ["compoddev", "adriaandotcom"],
 ]) {
   test(`needs-review PRs from ${author} request ${reviewer} once`, async () => {
     const state = fixture({ labels: [needsReview], author });
@@ -592,7 +592,7 @@ test("review requests recheck current labels and skip closed or draft pull reque
     { labels: [routine] },
     { labels: [needsReview], state: "closed" },
     { labels: [needsReview], draft: true },
-    { labels: [needsReview], requestedReviewers: ["maimunar"] },
+    { labels: [needsReview], requestedReviewers: ["compoddev"] },
   ]) {
     const state = fixture(options);
     await state.run(requestReview);
@@ -607,7 +607,7 @@ test("an unrelated requested reviewer does not replace the designated reviewer",
   });
   await state.run(requestReview);
   assert.deepEqual(state.mutations, [
-    { type: "review-request", reviewers: ["Maimunar"] },
+    { type: "review-request", reviewers: ["compoddev"] },
   ]);
 });
 
@@ -617,12 +617,12 @@ for (const reviewState of ["APPROVED", "CHANGES_REQUESTED"]) {
       labels: [needsReview],
       reviews: [
         {
-          user: { login: "Maimunar" },
+          user: { login: "compoddev" },
           state: reviewState,
           commit_id: "current-head",
         },
         {
-          user: { login: "Maimunar" },
+          user: { login: "compoddev" },
           state: "COMMENTED",
           commit_id: "current-head",
         },
@@ -635,22 +635,22 @@ for (const reviewState of ["APPROVED", "CHANGES_REQUESTED"]) {
 
 test("new commits, dismissed approvals, and comment-only reviews request a review", async () => {
   for (const reviews of [
-    [{ user: { login: "Maimunar" }, state: "APPROVED", commit_id: "old-head" }],
+    [{ user: { login: "compoddev" }, state: "APPROVED", commit_id: "old-head" }],
     [
       {
-        user: { login: "Maimunar" },
+        user: { login: "compoddev" },
         state: "COMMENTED",
         commit_id: "current-head",
       },
     ],
     [
       {
-        user: { login: "Maimunar" },
+        user: { login: "compoddev" },
         state: "APPROVED",
         commit_id: "current-head",
       },
       {
-        user: { login: "Maimunar" },
+        user: { login: "compoddev" },
         state: "DISMISSED",
         commit_id: "current-head",
       },
@@ -666,7 +666,7 @@ test("new commits, dismissed approvals, and comment-only reviews request a revie
     const state = fixture({ labels: [needsReview], reviews });
     await state.run(requestReview);
     assert.deepEqual(state.mutations, [
-      { type: "review-request", reviewers: ["Maimunar"] },
+      { type: "review-request", reviewers: ["compoddev"] },
     ]);
   }
 });
