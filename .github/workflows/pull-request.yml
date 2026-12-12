@@ -540,12 +540,12 @@ jobs:
 
             const author = pullRequest.user.login.toLowerCase();
             const reviewersByAuthor = {
-              adriaandotcom: 'Maimunar',
-              'simpleanalytics-agent': 'Maimunar',
-              'simple-analytics-ai': 'Maimunar',
-              'simple-analytics-ai[bot]': 'Maimunar',
-              'github-actions[bot]': 'Maimunar',
-              maimunar: 'adriaandotcom',
+              adriaandotcom: 'compoddev',
+              'simpleanalytics-agent': 'compoddev',
+              'simple-analytics-ai': 'compoddev',
+              'simple-analytics-ai[bot]': 'compoddev',
+              'github-actions[bot]': 'compoddev',
+              compoddev: 'adriaandotcom',
             };
             const reviewer = reviewersByAuthor[author];
             if (!reviewer) {
